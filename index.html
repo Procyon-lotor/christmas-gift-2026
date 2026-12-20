@@ -1,0 +1,2050 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>mummy and daddy christmas gift</title>
+
+<style>
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 20px 0;
+    background: #101522;
+    font-family: Arial, sans-serif;
+    color: white;
+}
+
+#gameContainer {
+    width: min(820px, 96vw);
+    position: relative;
+}
+
+/* --------------------------------------------------
+   NAVIGATION
+-------------------------------------------------- */
+
+#tabs {
+    display: flex;
+    gap: 8px;
+    margin-bottom: 15px;
+    border-bottom: 2px solid #35445e;
+}
+
+.tabButton {
+    background: #1a263b;
+    color: #9ba9c2;
+    border: 1px solid #35445e;
+    border-bottom: none;
+    border-radius: 8px 8px 0 0;
+    padding: 11px 25px;
+    font-size: 15px;
+}
+
+.tabButton.active {
+    background: #70d9ff;
+    color: #101522;
+}
+
+.screen {
+    display: none;
+}
+
+.screen.active {
+    display: block;
+}
+
+/* --------------------------------------------------
+   GAME SCREEN
+-------------------------------------------------- */
+
+#stats {
+    display: grid;
+    grid-template-columns: 1.5fr 1fr 1fr 1fr;
+    gap: 10px;
+    margin-bottom: 12px;
+}
+
+.stat {
+    background: #1a263b;
+    border: 1px solid #35445e;
+    border-radius: 8px;
+    padding: 10px 12px;
+    text-align: center;
+}
+
+.statLabel {
+    color: #9ba9c2;
+    font-size: 11px;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    margin-bottom: 5px;
+}
+
+.statValue {
+    font-size: 19px;
+    font-weight: bold;
+    font-variant-numeric: tabular-nums;
+}
+
+#scoreValue {
+    font-size: 30px;
+    color: #70d9ff;
+}
+#gameIntro { text-align:center; background:#1a263b; border:1px solid #35445e; border-radius:12px; padding:35px 20px; }
+#gameIntro h2 { margin:0 0 10px; font-size:26px; }
+#gameIntro p { color:#b7c5dc; margin:0 0 22px; }
+#startGameButton { font-size:18px; padding:14px 35px; }
+#gameContent { display:none; }
+#gameContent.show { display:block; }
+#gameIntroResult { margin-top:18px; color:#8de4ff; line-height:1.5; }
+
+canvas {
+    display: block;
+    width: 100%;
+    height: auto;
+    background: #0c1423;
+    border: 2px solid #35445e;
+    border-radius: 8px;
+}
+
+#gameButtons {
+    display: flex;
+    justify-content: center;
+    gap: 12px;
+    margin-top: 12px;
+}
+
+button {
+    background: #70d9ff;
+    color: #101522;
+    border: none;
+    border-radius: 7px;
+    padding: 10px 20px;
+    font-weight: bold;
+    cursor: pointer;
+}
+
+button:hover:not(:disabled) {
+    filter: brightness(1.1);
+}
+
+button:disabled {
+    opacity: 0.45;
+    cursor: not-allowed;
+}
+
+#endGameButton {
+    background: #ff7180;
+}
+
+/* --------------------------------------------------
+   GAME OVER MODAL
+-------------------------------------------------- */
+
+#gameOver {
+    display: none;
+    position: absolute;
+    inset: 0;
+    background: rgba(0, 0, 0, 0.82);
+    justify-content: center;
+    align-items: center;
+    border-radius: 8px;
+    z-index: 5;
+    padding: 15px;
+}
+
+#gameOver.show {
+    display: flex;
+}
+
+#gameOverContent {
+    width: min(390px, 100%);
+    text-align: center;
+    background: #1a263b;
+    border: 1px solid #526782;
+    border-radius: 12px;
+    padding: 25px 30px;
+    color: white;
+}
+
+#gameOverContent h2 {
+    margin: 0 0 12px;
+}
+
+.coinBreakdown {
+    text-align: left;
+    background: #101a2b;
+    border-radius: 8px;
+    padding: 13px 15px;
+    margin: 16px 0;
+    line-height: 1.9;
+    font-size: 14px;
+    font-variant-numeric: tabular-nums;
+}
+
+.coinRow {
+    display: flex;
+    justify-content: space-between;
+    gap: 12px;
+}
+
+.coinRow strong {
+    color: #8de4ff;
+    white-space: nowrap;
+}
+
+.coinTotal {
+    border-top: 1px solid #526782;
+    margin-top: 7px;
+    padding-top: 8px;
+    font-size: 16px;
+    font-weight: bold;
+}
+
+/* --------------------------------------------------
+   PLAYER 1 SCREEN
+-------------------------------------------------- */
+
+#playerHeader, .playerHeader {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 12px;
+    margin-bottom: 20px;
+}
+
+#playerHeader h2, .playerHeader h2 {
+    margin: 0;
+    font-size: 25px;
+}
+
+#playerCurrency, .playerCurrency {
+    display: flex;
+    gap: 10px;
+    flex-wrap: wrap;
+}
+
+.currencyBox {
+    background: #1a263b;
+    border: 1px solid #35445e;
+    border-radius: 8px;
+    padding: 10px 15px;
+    font-weight: bold;
+    font-size: 14px;
+}
+
+.currencyBox span {
+    color: #70d9ff;
+}
+
+#drawCardButton, .drawCardButton {
+    display: block;
+    width: 100%;
+    padding: 14px;
+    font-size: 16px;
+    margin-bottom: 22px;
+}
+
+#drawCardButton span, .drawCardButton span {
+    opacity: 0.8;
+    font-size: 13px;
+    margin-left: 5px;
+}
+
+/* --------------------------------------------------
+   CARD SETS
+-------------------------------------------------- */
+
+#cardSets {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+}
+
+.cardSet {
+    background: #151f31;
+    border: 2px solid #35445e;
+    border-radius: 10px;
+    padding: 13px;
+    transition: border-color 0.2s;
+}
+
+.cardSet.complete {
+    border-color: #55d98a;
+}
+
+.setTitle {
+    margin: 0 0 10px;
+    font-size: 17px;
+    font-weight: bold;
+    color: #e8efff;
+}
+
+.cardSet.complete .setTitle {
+    color: #55d98a;
+}
+
+.cardGrid {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 10px;
+}
+
+.collectionCard {
+    min-width: 0;
+    aspect-ratio: 1.25 / 1;
+    border: 2px solid;
+    border-radius: 8px;
+    background: #252b37;
+    color: white;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    flex-direction: column;
+    padding: 6px;
+    font-size: 15px;
+    font-weight: bold;
+    transition: background 0.15s, transform 0.15s;
+}
+
+.collectionCard.locked {
+    cursor: pointer;
+    background: #292e38;
+}
+
+.collectionCard.locked:hover {
+    background: #363e4c;
+    transform: translateY(-2px);
+}
+
+.collectionCard.unlocked {
+    background: #202c3d;
+    cursor: default;
+}
+
+.cardQuestion {
+    font-size: 27px;
+    line-height: 1;
+    margin-bottom: 5px;
+}
+
+.cardNumber {
+    font-size: 14px;
+}
+
+.rarityLabel {
+    font-size: 9px;
+    text-transform: uppercase;
+    opacity: 0.8;
+    margin-top: 5px;
+    letter-spacing: 0.5px;
+}
+
+/* Rarity colors */
+
+.common {
+    border-color: #bfc5ce !important;
+}
+
+.uncommon {
+    border-color: #4ed47c !important;
+}
+
+.rare {
+    border-color: #55aaff !important;
+}
+
+.legendary {
+    border-color: #f3ca4e !important;
+}
+
+/* --------------------------------------------------
+   CARD MODALS
+-------------------------------------------------- */
+
+.cardModal {
+    display: none;
+    position: fixed;
+    inset: 0;
+    z-index: 20;
+    background: rgba(0, 0, 0, 0.82);
+    justify-content: center;
+    align-items: center;
+    padding: 15px;
+}
+
+.cardModal.show {
+    display: flex;
+}
+
+.modalContent {
+    width: min(500px, 100%);
+    background: #1a263b;
+    border: 1px solid #526782;
+    border-radius: 13px;
+    padding: 25px;
+    text-align: center;
+    color: white;
+}
+
+.modalContent h2 {
+    margin: 0 0 12px;
+}
+
+.modalContent p {
+    color: #c2cde0;
+    line-height: 1.5;
+}
+
+#rollingNumber {
+    font-size: 65px;
+    font-weight: bold;
+    margin: 15px 0;
+    color: white;
+    font-variant-numeric: tabular-nums;
+}
+
+#obtainedRarity {
+    font-size: 14px;
+    font-weight: bold;
+    text-transform: uppercase;
+    margin-bottom: 15px;
+}
+
+#obtainedMessage {
+    min-height: 22px;
+    color: #9ba9c2;
+    margin-bottom: 15px;
+}
+
+#purchaseCardInfo {
+    font-size: 16px;
+    margin: 15px 0;
+}
+
+#purchaseCardCost {
+    color: #70d9ff;
+    font-weight: bold;
+    margin-bottom: 18px;
+}
+
+.modalButtons {
+    display: flex;
+    justify-content: center;
+    gap: 10px;
+    flex-wrap: wrap;
+}
+
+.secondaryButton {
+    background: #46546b;
+    color: white;
+}
+
+/* --------------------------------------------------
+   RESPONSIVE
+-------------------------------------------------- */
+
+@media (max-width: 550px) {
+    #stats {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    #gameButtons {
+        flex-direction: column;
+    }
+
+    .cardGrid {
+        gap: 6px;
+    }
+
+    .collectionCard {
+        font-size: 12px;
+    }
+
+    .cardQuestion {
+        font-size: 22px;
+    }
+
+    .rarityLabel {
+        font-size: 8px;
+    }
+
+    #playerHeader, .playerHeader {
+        align-items: flex-start;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<div id="gameContainer">
+
+    <!-- ==========================================
+         TOP TABS
+    =========================================== -->
+
+    <div id="tabs">
+        <button class="tabButton active" id="gameTab">
+            Game
+        </button>
+
+        <button class="tabButton" id="playerTab">
+            Mummy
+        </button>
+        <button class="tabButton" id="player2Tab">
+            Daddy
+        </button>
+    </div>
+
+
+    <!-- ==========================================
+         GAME SCREEN
+    =========================================== -->
+
+    <div id="gameScreen" class="screen active">
+        <div id="gameIntro">
+            <h2>Christmas Gift 2026</h2>
+            <p>Ready to play? Click below when you're ready to begin.</p>
+            <button id="startGameButton" type="button">Start Game!</button>
+            <div id="gameIntroResult"></div>
+        </div>
+        <div id="gameContent">
+            <div id="stats">
+                <div class="stat"><div class="statLabel">Score</div><div class="statValue" id="scoreValue">0</div></div>
+                <div class="stat"><div class="statLabel">Health</div><div class="statValue" id="healthValue">50.0</div></div>
+                <div class="stat"><div class="statLabel">Launch Angle</div><div class="statValue" id="angleValue">0°</div></div>
+                <div class="stat"><div class="statLabel">Time</div><div class="statValue" id="timeValue">0:00</div></div>
+            </div>
+            <canvas id="board" width="800" height="200"></canvas>
+            <div id="gameButtons">
+                <button id="pauseButton" type="button">Pause Game</button>
+                <button id="endGameButton" type="button">End Game Early</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- ==========================================
+         PLAYER 1 SCREEN
+    =========================================== -->
+
+    <div id="playerScreen" class="screen">
+        <div class="playerHeader">
+            <h2>Mummy</h2>
+            <div class="playerCurrency">
+                <div class="currencyBox">Coins: <span class="coinBalance">0</span></div>
+                <div class="currencyBox">Duplicate Tokens: <span class="tokenBalance">0</span></div>
+            </div>
+        </div>
+        <button class="drawCardButton" id="drawCardButton1" type="button">Draw Card <span>· 100 Coins</span></button>
+        <div id="cardSets1"></div>
+    </div>
+
+    <div id="player2Screen" class="screen">
+        <div class="playerHeader">
+            <h2>Daddy</h2>
+            <div class="playerCurrency">
+                <div class="currencyBox">Coins: <span class="coinBalance">0</span></div>
+                <div class="currencyBox">Duplicate Tokens: <span class="tokenBalance">0</span></div>
+            </div>
+        </div>
+        <button class="drawCardButton" id="drawCardButton2" type="button">Draw Card <span>· 100 Coins</span></button>
+        <div id="cardSets2"></div>
+    </div>
+
+    <!-- ==========================================
+         CARD DRAW MODAL
+    =========================================== -->
+
+    <div id="drawModal" class="cardModal">
+
+        <div class="modalContent">
+
+            <h2 id="drawModalTitle">Drawing Card...</h2>
+
+            <div id="rollingNumber">?</div>
+
+            <div id="obtainedRarity"></div>
+
+            <div id="obtainedMessage">
+                Good luck!
+            </div>
+
+            <div class="modalButtons">
+
+                <button id="closeDrawModal" class="secondaryButton" type="button">
+                    Close
+                </button>
+
+            </div>
+
+        </div>
+
+    </div>
+
+
+    <!-- ==========================================
+         DUPLICATE TOKEN PURCHASE MODAL
+    =========================================== -->
+
+    <div id="purchaseModal" class="cardModal">
+
+        <div class="modalContent">
+
+            <h2>Purchase Card</h2>
+
+            <div id="purchaseCardInfo"></div>
+
+            <div id="purchaseCardCost"></div>
+
+            <div class="modalButtons">
+
+                <button id="confirmPurchaseButton" type="button">
+                    Buy Card
+                </button>
+
+                <button id="cancelPurchaseButton" class="secondaryButton" type="button">
+                    Cancel
+                </button>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</div>
+
+
+<script>
+
+// ==================================================
+// PLAYER DATA AND SAVE SYSTEM
+// ==================================================
+
+const SAVE_KEY = "ricochetRangePlayer1";
+
+const DEFAULT_PLAYER_DATA = {
+    coins: 10000,
+    duplicateTokens: 0,
+    cards: [],
+    player2Cards: []
+};
+
+function loadPlayerData() {
+    try {
+        const saved = localStorage.getItem(SAVE_KEY);
+        if (saved) {
+            const parsed = JSON.parse(saved);
+            return {
+                coins: Math.max(0, Number(parsed.coins) || 0),
+                duplicateTokens: Math.max(0, Number(parsed.duplicateTokens) || 0),
+                cards: Array.isArray(parsed.cards)
+                    ? [...new Set(parsed.cards.filter(n => Number.isInteger(n) && n >= 1 && n <= 32))]
+                    : [],
+                player2Cards: Array.isArray(parsed.player2Cards)
+                    ? [...new Set(parsed.player2Cards.filter(n => Number.isInteger(n) && n >= 1 && n <= 32))]
+                    : []
+            };
+        }
+    } catch (error) {
+        console.error("Could not load player save:", error);
+    }
+    return { ...DEFAULT_PLAYER_DATA, cards: [], player2Cards: [] };
+}
+
+let playerData = loadPlayerData();
+let playerCards = { 1: playerData.cards, 2: playerData.player2Cards };
+let activePlayer = 1;
+
+function savePlayerData() {
+    playerData.cards = playerCards[1];
+    playerData.player2Cards = playerCards[2];
+    localStorage.setItem(SAVE_KEY, JSON.stringify(playerData));
+    updateCurrencyDisplay();
+}
+
+function updateCurrencyDisplay() {
+    document.querySelectorAll(".coinBalance").forEach(el => {
+        el.textContent = playerData.coins.toLocaleString();
+    });
+    document.querySelectorAll(".tokenBalance").forEach(el => {
+        el.textContent = playerData.duplicateTokens.toLocaleString();
+    });
+    document.querySelectorAll(".drawCardButton").forEach(button => {
+        button.disabled = playerData.coins < 100;
+    });
+}
+
+
+// ==================================================
+// CARD DEFINITIONS
+// ==================================================
+
+const rarities = {
+
+    common: {
+        name: "Common",
+        color: "#bfc5ce",
+        start: 1,
+        end: 8,
+        chance: 45,
+        duplicateTokens: 1,
+        tokenCost: 10
+    },
+
+    uncommon: {
+        name: "Uncommon",
+        color: "#4ed47c",
+        start: 9,
+        end: 16,
+        chance: 30,
+        duplicateTokens: 2,
+        tokenCost: 20
+    },
+
+    rare: {
+        name: "Rare",
+        color: "#55aaff",
+        start: 17,
+        end: 24,
+        chance: 18,
+        duplicateTokens: 4,
+        tokenCost: 40
+    },
+
+    legendary: {
+        name: "Legendary",
+        color: "#f3ca4e",
+        start: 25,
+        end: 32,
+        chance: 7,
+        duplicateTokens: 10,
+        tokenCost: 100
+    }
+
+};
+
+function getCardRarity(cardNumber) {
+
+    for (const [key, rarity] of Object.entries(rarities)) {
+
+        if (
+            cardNumber >= rarity.start &&
+            cardNumber <= rarity.end
+        ) {
+            return {
+                key: key,
+                ...rarity
+            };
+        }
+
+    }
+
+    return null;
+
+}
+
+
+// ==================================================
+// CARD COLLECTION UI
+// ==================================================
+
+function buildCardCollection(playerNumber = activePlayer) {
+    const container = document.getElementById("cardSets" + playerNumber);
+    const cards = playerCards[playerNumber];
+    container.innerHTML = "";
+
+    for (let set = 1; set <= 8; set++) {
+        const firstCard = (set - 1) * 4 + 1;
+        const setElement = document.createElement("div");
+        setElement.className = "cardSet";
+        const title = document.createElement("h3");
+        title.className = "setTitle";
+        title.textContent = "Set " + set;
+        const grid = document.createElement("div");
+        grid.className = "cardGrid";
+        let unlockedCount = 0;
+
+        for (let i = 0; i < 4; i++) {
+            const cardNumber = firstCard + i;
+            const rarity = getCardRarity(cardNumber);
+            const unlocked = cards.includes(cardNumber);
+            const card = document.createElement("button");
+            card.type = "button";
+            card.className = "collectionCard " +
+                (unlocked ? "unlocked " : "locked ") + rarity.key;
+
+            if (unlocked) {
+                unlockedCount++;
+                card.innerHTML = `<span class="cardNumber">Card ${cardNumber}</span>
+                    <span class="rarityLabel">${rarity.name}</span>`;
+                card.disabled = true;
+            } else {
+                card.innerHTML = `<span class="cardQuestion">?</span>
+                    <span class="rarityLabel">${rarity.name}</span>`;
+                card.addEventListener("click", () => openPurchaseModal(cardNumber, playerNumber));
+            }
+            card.title = unlocked ? "Card " + cardNumber : "Undiscovered Card " + cardNumber;
+            grid.appendChild(card);
+        }
+
+        if (unlockedCount === 4) setElement.classList.add("complete");
+        setElement.appendChild(title);
+        setElement.appendChild(grid);
+        container.appendChild(setElement);
+    }
+    updateCurrencyDisplay();
+}
+
+
+// ==================================================
+// CARD DRAWING
+// ==================================================
+
+function chooseRarity() {
+    const totalChance = Object.values(rarities).reduce(
+        (total, rarity) => total + rarity.chance,
+        0
+    );
+
+    let roll = Math.random() * totalChance;
+
+    for (const [rarityKey, rarity] of Object.entries(rarities)) {
+        if (roll < rarity.chance) {
+            return rarityKey;
+        }
+
+        roll -= rarity.chance;
+    }
+
+    return Object.keys(rarities).at(-1);
+}
+
+function chooseRandomCard() {
+    const rarityKey = chooseRarity();
+
+    return {
+        rarityKey: rarityKey,
+        cardNumber: chooseCardFromRarity(rarityKey)
+    };
+}
+
+function chooseCardFromRarity(rarityKey) {
+
+    const rarity = rarities[rarityKey];
+
+    return Math.floor(
+        Math.random() * (rarity.end - rarity.start + 1)
+    ) + rarity.start;
+
+}
+
+let drawTimeout = null;
+let drawResult = null;
+
+function drawCard(playerNumber = activePlayer) {
+    if (playerData.coins < 100) return;
+
+    playerData.coins -= 100;
+    savePlayerData();
+
+    const rarityKey = chooseRarity();
+    const cardNumber = chooseCardFromRarity(rarityKey);
+    drawResult = { cardNumber, rarityKey, playerNumber };
+
+    const modal = document.getElementById("drawModal");
+    const numberDisplay = document.getElementById("rollingNumber");
+    const rarityDisplay = document.getElementById("obtainedRarity");
+    const messageDisplay = document.getElementById("obtainedMessage");
+
+    document.getElementById("drawModalTitle").textContent = "Drawing Card...";
+    numberDisplay.textContent = "?";
+    numberDisplay.style.color = rarities.common.color;
+    rarityDisplay.textContent = "";
+    messageDisplay.textContent = "Good luck!";
+    document.getElementById("closeDrawModal").disabled = true;
+    modal.classList.add("show");
+
+    clearTimeout(drawTimeout);
+    let count = 0;
+    const totalRolls = 18;
+
+    function rollNextNumber() {
+        const rollingCard = chooseRandomCard().cardNumber;
+numberDisplay.textContent = rollingCard;
+numberDisplay.style.color = getCardRarity(rollingCard).color;
+
+count++;
+
+if (count >= totalRolls) {
+    numberDisplay.textContent = drawResult.cardNumber;
+    numberDisplay.style.color = rarities[drawResult.rarityKey].color;
+    finishCardDraw();
+    return;
+}
+
+        const delay = 70 + (count / totalRolls) * 190;
+        drawTimeout = setTimeout(rollNextNumber, delay);
+    }
+
+    rollNextNumber();
+}
+
+function finishCardDraw() {
+    if (!drawResult) return;
+
+    const cardNumber = drawResult.cardNumber;
+    const rarity = rarities[drawResult.rarityKey];
+    const numberDisplay = document.getElementById("rollingNumber");
+    const rarityDisplay = document.getElementById("obtainedRarity");
+    const messageDisplay = document.getElementById("obtainedMessage");
+    const cards = playerCards[drawResult.playerNumber];
+    const alreadyOwned = cards.includes(cardNumber);
+
+    numberDisplay.textContent = cardNumber;
+    numberDisplay.style.color = rarity.color;
+    rarityDisplay.textContent = rarity.name;
+    rarityDisplay.style.color = rarity.color;
+    document.getElementById("drawModalTitle").textContent = "You obtained...";
+
+    if (alreadyOwned) {
+        playerData.duplicateTokens += rarity.duplicateTokens;
+        messageDisplay.textContent = "Duplicate! +" + rarity.duplicateTokens +
+            " Duplicate Token" + (rarity.duplicateTokens > 1 ? "s" : "");
+    } else {
+        cards.push(cardNumber);
+        messageDisplay.textContent = "New card unlocked for Player " +
+            drawResult.playerNumber + "!";
+    }
+
+    const resultPlayer = drawResult.playerNumber;
+    savePlayerData();
+    buildCardCollection(resultPlayer);
+    document.getElementById("closeDrawModal").disabled = false;
+}
+
+
+// ==================================================
+// DUPLICATE TOKEN PURCHASES
+// ==================================================
+
+let selectedPurchaseCard = null;
+let selectedPurchasePlayer = 1;
+
+function openPurchaseModal(cardNumber, playerNumber = activePlayer) {
+    if (playerCards[playerNumber].includes(cardNumber)) return;
+
+    selectedPurchaseCard = cardNumber;
+    selectedPurchasePlayer = playerNumber;
+    const rarity = getCardRarity(cardNumber);
+
+    document.getElementById("purchaseCardInfo").textContent =
+        "Buy Card " + cardNumber + " for Player " + playerNumber +
+        " with Duplicate Tokens? You have " + playerData.duplicateTokens;
+    document.getElementById("purchaseCardCost").textContent =
+        rarity.tokenCost + " Duplicate Tokens Required";
+
+    const buyButton = document.getElementById("confirmPurchaseButton");
+    buyButton.disabled = playerData.duplicateTokens < rarity.tokenCost;
+    buyButton.textContent = playerData.duplicateTokens >= rarity.tokenCost
+        ? "Buy Card " + cardNumber : "Not Enough Tokens";
+    document.getElementById("purchaseModal").classList.add("show");
+}
+
+function purchaseCard() {
+    if (selectedPurchaseCard === null) return;
+
+    const cardNumber = selectedPurchaseCard;
+    const cards = playerCards[selectedPurchasePlayer];
+    if (cards.includes(cardNumber)) {
+        closePurchaseModal();
+        return;
+    }
+
+    const rarity = getCardRarity(cardNumber);
+    if (playerData.duplicateTokens < rarity.tokenCost) return;
+
+    playerData.duplicateTokens -= rarity.tokenCost;
+    cards.push(cardNumber);
+    const purchasedFor = selectedPurchasePlayer;
+    savePlayerData();
+    buildCardCollection(purchasedFor);
+    closePurchaseModal();
+}
+
+function closePurchaseModal() {
+
+    document.getElementById("purchaseModal").classList.remove("show");
+
+    selectedPurchaseCard = null;
+
+}
+
+
+// ==================================================
+// TAB NAVIGATION
+// ==================================================
+
+function switchTab(tab) {
+    const screens = {
+        game: document.getElementById("gameScreen"),
+        player1: document.getElementById("playerScreen"),
+        player2: document.getElementById("player2Screen")
+    };
+    const buttons = {
+        game: document.getElementById("gameTab"),
+        player1: document.getElementById("playerTab"),
+        player2: document.getElementById("player2Tab")
+    };
+
+    Object.entries(screens).forEach(([key, screen]) => {
+        screen.classList.toggle("active", key === tab);
+        buttons[key].classList.toggle("active", key === tab);
+    });
+
+    if (tab === "player1") {
+        activePlayer = 1;
+        buildCardCollection(1);
+    } else if (tab === "player2") {
+        activePlayer = 2;
+        buildCardCollection(2);
+    }
+}
+
+
+// ==================================================
+// GAME
+// ==================================================
+
+const canvas = document.getElementById("board");
+const ctx = canvas.getContext("2d");
+
+const W = 800;
+const H = 200;
+
+const RETURN_LINE = 92;
+
+const GOAL_LINE_X = W;
+const GOAL_TOP = 70;
+const GOAL_BOTTOM = 130;
+
+const BALL_RADIUS = 5;
+const MAX_ANGLE = 75 * Math.PI / 180;
+
+const launchers = [
+    {
+        name: "Red",
+        y: 40,
+        color: "#ff5267",
+        damage: 2
+    },
+    {
+        name: "Blue",
+        y: 100,
+        color: "#6bcfff",
+        damage: 1
+    },
+    {
+        name: "Green",
+        y: 160,
+        color: "#66e6a3",
+        damage: 1
+    }
+];
+
+let game = {};
+
+let lastTime = 0;
+let animationFrame;
+
+
+// --------------------------------------------------
+// GAME INITIALIZATION
+// --------------------------------------------------
+
+function resetGame() {
+
+    game = {
+        running: true,
+        paused: false,
+
+        time: 0,
+        hp: 50,
+        score: 0,
+        kills: 0,
+        goals: 0,
+
+        enemies: [],
+        ball: null,
+
+        launcher: 1,
+        angle: 0,
+
+        spawnTimer: 15,
+        spawnInterval: 15,
+
+        enemySpeed: 10,
+
+        passiveFreeze: 0
+    };
+
+    document.getElementById("gameIntro").style.display = "none";
+    document.getElementById("gameContent").classList.add("show");
+    document.getElementById("gameIntroResult").textContent = "";
+    document.getElementById("pauseButton").textContent = "Pause Game";
+
+    cancelAnimationFrame(animationFrame);
+
+    // Three enemies spawn immediately.
+    for (let i = 0; i < 3; i++) {
+        spawnEnemy();
+    }
+
+    lastTime = performance.now();
+
+    updateStats();
+    draw();
+
+    animationFrame = requestAnimationFrame(gameLoop);
+
+}
+
+
+// --------------------------------------------------
+// STATISTICS
+// --------------------------------------------------
+
+function updateStats() {
+
+    document.getElementById("scoreValue").textContent =
+        game.score;
+
+    document.getElementById("healthValue").textContent =
+        game.hp.toFixed(1);
+
+    const degrees = Math.round(
+        game.angle * 180 / Math.PI
+    );
+
+    document.getElementById("angleValue").textContent =
+        degrees + "°";
+
+    const minutes = Math.floor(game.time / 60);
+
+    const seconds = Math.floor(game.time % 60);
+
+    document.getElementById("timeValue").textContent =
+        minutes + ":" + String(seconds).padStart(2, "0");
+
+}
+
+
+// --------------------------------------------------
+// INPUT
+// --------------------------------------------------
+
+window.addEventListener("keydown", function(e) {
+
+    if (
+        e.code === "ArrowUp" ||
+        e.code === "ArrowDown" ||
+        e.code === "Space"
+    ) {
+        e.preventDefault();
+    }
+
+    if (!game.running || game.paused) {
+        return;
+    }
+
+    // Positive angle = upward.
+    if (e.code === "ArrowUp") {
+
+        game.angle = Math.min(
+            MAX_ANGLE,
+            game.angle + 0.055
+        );
+
+    }
+
+    if (e.code === "ArrowDown") {
+
+        game.angle = Math.max(
+            -MAX_ANGLE,
+            game.angle - 0.055
+        );
+
+    }
+
+    // Select launcher.
+    if (e.code === "Digit1" || e.code === "Numpad1") {
+
+        if (!game.ball) game.launcher = 0;
+
+    }
+
+    if (e.code === "Digit2" || e.code === "Numpad2") {
+
+        if (!game.ball) game.launcher = 1;
+
+    }
+
+    if (e.code === "Digit3" || e.code === "Numpad3") {
+
+        if (!game.ball) game.launcher = 2;
+
+    }
+
+    if (e.code === "Space" && !e.repeat) {
+        shootBall();
+    }
+
+    if (e.code === "KeyR") {
+        returnBall();
+    }
+
+});
+
+
+// --------------------------------------------------
+// SHOOTING AND RETURNING
+// --------------------------------------------------
+
+function shootBall() {
+
+    if (game.ball) return;
+
+    if (game.launcher === 2) return;
+
+    const launcher = launchers[game.launcher];
+
+    const speed = 340;
+
+    game.ball = {
+
+        x: 112,
+        y: launcher.y,
+
+        vx: speed * Math.cos(game.angle),
+
+        vy: -speed * Math.sin(game.angle),
+
+        damage: launcher.damage,
+
+        fromRed: game.launcher === 0,
+
+        returnLauncher: game.launcher
+
+    };
+
+}
+
+function returnBall() {
+
+    if (!game.ball) return;
+
+    game.launcher = game.ball.returnLauncher;
+
+    game.ball = null;
+
+}
+
+
+// --------------------------------------------------
+// ENEMY SPAWNING
+// --------------------------------------------------
+
+function spawnEnemy() {
+
+    const special = Math.random() < 0.10;
+
+    let type = "normal";
+
+    if (special) {
+
+        const specialTypes = [
+            "red",
+            "yellow",
+            "green",
+            "blue"
+        ];
+
+        type = specialTypes[
+            Math.floor(Math.random() * specialTypes.length)
+        ];
+
+    } else if (Math.random() < 0.10) {
+
+        type = "purple";
+
+    }
+
+    const hp = type === "purple" ? 10 : 4;
+
+    game.enemies.push({
+
+        x: W - 100 - Math.random() * 100,
+
+        y: 15 + Math.random() * 170,
+
+        radius: type === "purple" ? 11 : 9,
+
+        hp: hp,
+        maxHp: hp,
+
+        type: type,
+
+        vy: (Math.random() - 0.5) * 12,
+
+        freeze: 0
+
+    });
+
+}
+
+function spawnWave() {
+
+    for (let i = 0; i < 3; i++) {
+        spawnEnemy();
+    }
+
+    game.spawnInterval = Math.max(
+        3,
+        game.spawnInterval - 0.3
+    );
+
+    game.spawnTimer = game.spawnInterval;
+
+}
+
+
+// --------------------------------------------------
+// ENEMY DAMAGE AND SPECIAL EFFECTS
+// --------------------------------------------------
+
+function damageEnemy(enemy, damage) {
+
+    enemy.hp -= damage;
+
+    if (enemy.hp > 0) return;
+
+    game.kills++;
+
+    // Normal/special enemies = 1 point.
+    // Yellow enemies = 6 points.
+    // Purple enemies = 2 points.
+
+    if (enemy.type === "yellow") {
+
+        game.score += 6;
+
+    } else if (enemy.type === "purple") {
+
+        game.score += 2;
+
+    } else {
+
+        game.score += 1;
+
+    }
+
+    // Green enemies heal the player by 5 HP.
+    if (enemy.type === "green") {
+
+        game.hp = Math.min(50, game.hp + 5);
+
+    }
+
+    // Red enemies explode and damage enemies within 100 pixels.
+    if (enemy.type === "red") {
+
+        for (const other of game.enemies) {
+
+            if (other === enemy || other.hp <= 0) continue;
+
+            const distance = Math.hypot(
+                other.x - enemy.x,
+                other.y - enemy.y
+            );
+
+            if (distance <= 100) {
+                damageEnemy(other, 1);
+            }
+
+        }
+
+    }
+
+    // Blue enemies freeze nearby enemies and passive HP loss.
+    if (enemy.type === "blue") {
+
+        game.passiveFreeze = 10;
+
+        for (const other of game.enemies) {
+
+            if (other === enemy || other.hp <= 0) continue;
+
+            const distance = Math.hypot(
+                other.x - enemy.x,
+                other.y - enemy.y
+            );
+
+            if (distance <= 100) {
+                other.freeze = 10;
+            }
+
+        }
+
+    }
+
+    game.enemies = game.enemies.filter(e => e.hp > 0);
+
+}
+
+
+// --------------------------------------------------
+// BALL PHYSICS
+// --------------------------------------------------
+
+function updateBall(dt) {
+
+    const ball = game.ball;
+
+    if (!ball) return;
+
+    ball.x += ball.vx * dt;
+    ball.y += ball.vy * dt;
+
+    // Bounce off top boundary.
+    if (ball.y - BALL_RADIUS < 0) {
+
+        ball.y = BALL_RADIUS;
+        ball.vy = Math.abs(ball.vy);
+
+    }
+
+    // Bounce off bottom boundary.
+    if (ball.y + BALL_RADIUS > H) {
+
+        ball.y = H - BALL_RADIUS;
+        ball.vy = -Math.abs(ball.vy);
+
+    }
+
+    // Enemy collisions.
+    for (const enemy of [...game.enemies]) {
+
+        const dx = ball.x - enemy.x;
+        const dy = ball.y - enemy.y;
+
+        const distance = Math.hypot(dx, dy);
+
+        const minimumDistance = BALL_RADIUS + enemy.radius;
+
+        if (distance < minimumDistance) {
+
+            const nx = distance > 0.0001 ? dx / distance : -1;
+            const ny = distance > 0.0001 ? dy / distance : 0;
+
+            const dot = ball.vx * nx + ball.vy * ny;
+
+            if (dot < 0) {
+
+                ball.vx -= 2 * dot * nx;
+                ball.vy -= 2 * dot * ny;
+
+            }
+
+            ball.x = enemy.x + nx * (minimumDistance + 0.5);
+            ball.y = enemy.y + ny * (minimumDistance + 0.5);
+
+            damageEnemy(enemy, ball.damage);
+
+            break;
+
+        }
+
+    }
+
+    // Goal detection.
+    // The entire ball must fit vertically inside the opening.
+    // Red launcher balls cannot score.
+    if (
+        !ball.fromRed &&
+        ball.x + BALL_RADIUS >= W &&
+        ball.y - BALL_RADIUS >= GOAL_TOP &&
+        ball.y + BALL_RADIUS <= GOAL_BOTTOM
+    ) {
+
+        game.goals++;
+        game.score += 10;
+
+        returnBall();
+
+        return;
+
+    }
+
+    // Bounce off the right wall if the ball misses the goal.
+    if (ball.x + BALL_RADIUS >= W) {
+
+        ball.x = W - BALL_RADIUS;
+
+        ball.vx = -Math.abs(ball.vx);
+
+    }
+
+    // Return when crossing red line while moving left.
+    if (
+        ball.x - BALL_RADIUS <= RETURN_LINE &&
+        ball.vx < 0
+    ) {
+
+        returnBall();
+
+        return;
+
+    }
+
+    // Remove ball if it leaves the board vertically.
+    if (
+        ball.y < -20 ||
+        ball.y > H + 20
+    ) {
+
+        returnBall();
+
+    }
+
+}
+
+
+// --------------------------------------------------
+// GAME UPDATE
+// --------------------------------------------------
+
+function update(dt) {
+
+    game.time += dt;
+
+    // Passive HP depletion, twice the original rate.
+    if (game.passiveFreeze > 0) {
+
+        game.passiveFreeze = Math.max(
+            0,
+            game.passiveFreeze - dt
+        );
+
+    } else {
+
+        game.hp -= 0.2 * dt;
+
+    }
+
+    // Green shooter healing: 1 HP per second.
+    if (game.launcher === 2 && !game.ball) {
+
+        game.hp = Math.min(
+            50,
+            game.hp + dt
+        );
+
+    }
+
+    // Enemy waves.
+    game.spawnTimer -= dt;
+
+    if (game.spawnTimer <= 0) {
+
+        spawnWave();
+
+    }
+
+    // Enemy movement and individual freeze timers.
+    for (const enemy of game.enemies) {
+
+        if (enemy.freeze > 0) {
+
+            enemy.freeze = Math.max(
+                0,
+                enemy.freeze - dt
+            );
+
+            continue;
+
+        }
+
+        enemy.x -= game.enemySpeed * dt;
+
+        enemy.y += enemy.vy * dt;
+
+        // Bounce off vertical board boundaries.
+        if (
+            enemy.y - enemy.radius < 0 ||
+            enemy.y + enemy.radius > H
+        ) {
+
+            enemy.vy *= -1;
+
+            enemy.y = Math.max(
+                enemy.radius,
+                Math.min(H - enemy.radius, enemy.y)
+            );
+
+        }
+
+        // Enemy crosses the return line.
+        // All enemies deal double damage.
+        if (enemy.x - enemy.radius <= RETURN_LINE) {
+
+            if (enemy.type === "purple") {
+                game.hp -= 4;
+            } else {
+                game.hp -= 2;
+            }
+
+            enemy.x = -100;
+
+        }
+
+    }
+
+    updateBall(dt);
+
+    game.enemies = game.enemies.filter(enemy => {
+        return enemy.hp > 0 && enemy.x > -50;
+    });
+
+    if (game.hp <= 0) {
+
+        game.hp = 0;
+
+        endGame();
+
+    }
+
+}
+
+
+// --------------------------------------------------
+// PAUSE
+// --------------------------------------------------
+
+function togglePause() {
+
+    if (!game.running) return;
+
+    game.paused = !game.paused;
+
+    document.getElementById("pauseButton").textContent =
+        game.paused ? "Resume Game" : "Pause Game";
+
+    lastTime = performance.now();
+
+}
+
+
+// --------------------------------------------------
+// GAME OVER AND COIN BREAKDOWN
+// --------------------------------------------------
+
+function endGame() {
+
+    if (!game.running) return;
+
+    game.running = false;
+    game.paused = false;
+
+    cancelAnimationFrame(animationFrame);
+
+    const goalCoins = game.goals * 10;
+
+    // Enemy coins equal the enemy portion of the score.
+    const enemyCoins = game.score - goalCoins;
+
+    const baseCoins = game.score;
+
+    const timeBonus = 1 + game.time / 60;
+
+    const totalCoins = Math.floor(
+        baseCoins * timeBonus
+    );
+
+    // Add earned coins to the shared coin balance.
+    playerData.coins += totalCoins;
+
+    savePlayerData();
+
+    document.getElementById("gameContent").classList.remove("show");
+    document.getElementById("gameIntro").style.display = "block";
+    document.getElementById("gameIntroResult").innerHTML = `
+        <div class="coinBreakdown">
+            <div class="coinRow"><span>Goals (${game.goals} × 10)</span><strong>${goalCoins}</strong></div>
+            <div class="coinRow"><span>Enemies defeated</span><strong>${enemyCoins}</strong></div>
+            <div class="coinRow"><span>Base coins</span><strong>${baseCoins}</strong></div>
+            <div class="coinRow"><span>Time bonus</span><strong>${timeBonus.toFixed(2)}×</strong></div>
+            <div class="coinRow coinTotal"><span>Total coins</span><strong>${totalCoins}</strong></div>
+        </div>
+        Click Start Game! to play again.
+    `;
+
+}
+
+
+// --------------------------------------------------
+// DRAWING
+// --------------------------------------------------
+
+function draw() {
+
+    ctx.clearRect(0, 0, W, H);
+
+    // Background grid.
+    ctx.strokeStyle = "#1a2940";
+    ctx.lineWidth = 1;
+
+    for (let x = 0; x <= W; x += 40) {
+
+        ctx.beginPath();
+        ctx.moveTo(x, 0);
+        ctx.lineTo(x, H);
+        ctx.stroke();
+
+    }
+
+    for (let y = 0; y <= H; y += 40) {
+
+        ctx.beginPath();
+        ctx.moveTo(0, y);
+        ctx.lineTo(W, y);
+        ctx.stroke();
+
+    }
+
+    // Glowing green goal line.
+    ctx.save();
+
+    ctx.strokeStyle = "#62e6ad";
+    ctx.lineWidth = 3;
+    ctx.shadowColor = "#62e6ad";
+    ctx.shadowBlur = 12;
+
+    ctx.beginPath();
+    ctx.moveTo(W - 1, GOAL_TOP);
+    ctx.lineTo(W - 1, GOAL_BOTTOM);
+    ctx.stroke();
+
+    ctx.restore();
+
+    // Right wall, with opening for goal.
+    ctx.strokeStyle = "#71819b";
+    ctx.lineWidth = 2;
+
+    ctx.beginPath();
+
+    ctx.moveTo(W - 1, 0);
+    ctx.lineTo(W - 1, GOAL_TOP);
+
+    ctx.moveTo(W - 1, GOAL_BOTTOM);
+    ctx.lineTo(W - 1, H);
+
+    ctx.stroke();
+
+    // Return line.
+    ctx.strokeStyle = "#ff5267";
+    ctx.lineWidth = 2;
+    ctx.setLineDash([5, 5]);
+
+    ctx.beginPath();
+    ctx.moveTo(RETURN_LINE, 0);
+    ctx.lineTo(RETURN_LINE, H);
+    ctx.stroke();
+
+    ctx.setLineDash([]);
+
+    // Launchers.
+    launchers.forEach((launcher, i) => {
+
+        const active = i === game.launcher;
+
+        ctx.globalAlpha = active ? 1 : 0.65;
+        ctx.fillStyle = launcher.color;
+
+        ctx.beginPath();
+
+        ctx.roundRect(
+            14,
+            launcher.y - 14,
+            68,
+            28,
+            8
+        );
+
+        ctx.fill();
+
+        // Ball socket.
+        ctx.fillStyle = "#0c1423";
+
+        ctx.beginPath();
+        ctx.arc(75, launcher.y, 8, 0, Math.PI * 2);
+        ctx.fill();
+
+        // White ball in selected launcher when idle.
+        if (active && !game.ball) {
+
+            ctx.fillStyle = "#ffffff";
+
+            ctx.beginPath();
+            ctx.arc(75, launcher.y, 5, 0, Math.PI * 2);
+            ctx.fill();
+
+        }
+
+        ctx.globalAlpha = 1;
+
+        // Aim indicator.
+        if (active && !game.ball && i !== 2) {
+
+            ctx.strokeStyle = launcher.color;
+            ctx.lineWidth = 1.5;
+
+            ctx.beginPath();
+            ctx.moveTo(112, launcher.y);
+
+            ctx.lineTo(
+                112 + 75 * Math.cos(game.angle),
+                launcher.y - 75 * Math.sin(game.angle)
+            );
+
+            ctx.stroke();
+
+        }
+
+    });
+
+    // Enemies.
+    for (const enemy of game.enemies) {
+
+        const colors = {
+            normal: "#f4f7ff",
+            purple: "#bd83ff",
+            red: "#ff596b",
+            yellow: "#ffd45e",
+            green: "#5be0a0",
+            blue: "#63baff"
+        };
+
+        ctx.fillStyle = colors[enemy.type];
+
+        ctx.beginPath();
+
+        ctx.arc(
+            enemy.x,
+            enemy.y,
+            enemy.radius,
+            0,
+            Math.PI * 2
+        );
+
+        ctx.fill();
+
+        // Dark pie-shaped section represents missing HP.
+        const missingHealth = 1 - enemy.hp / enemy.maxHp;
+
+        if (missingHealth > 0) {
+
+            ctx.fillStyle = "#101522";
+
+            ctx.beginPath();
+            ctx.moveTo(enemy.x, enemy.y);
+
+            ctx.arc(
+                enemy.x,
+                enemy.y,
+                enemy.radius,
+                -Math.PI / 2,
+                -Math.PI / 2 + Math.PI * 2 * missingHealth
+            );
+
+            ctx.closePath();
+            ctx.fill();
+
+        }
+
+        // Individual freeze indicator.
+        if (enemy.freeze > 0) {
+
+            ctx.strokeStyle = "#9be7ff";
+            ctx.lineWidth = 2;
+
+            ctx.beginPath();
+
+            ctx.arc(
+                enemy.x,
+                enemy.y,
+                enemy.radius + 4,
+                0,
+                Math.PI * 2
+            );
+
+            ctx.stroke();
+
+        }
+
+    }
+
+    // Ball in motion.
+    if (game.ball) {
+
+        ctx.fillStyle = "#ffffff";
+        ctx.shadowColor = "#ffffff";
+        ctx.shadowBlur = 10;
+
+        ctx.beginPath();
+
+        ctx.arc(
+            game.ball.x,
+            game.ball.y,
+            BALL_RADIUS,
+            0,
+            Math.PI * 2
+        );
+
+        ctx.fill();
+
+        ctx.shadowBlur = 0;
+
+    }
+
+}
+
+
+// --------------------------------------------------
+// MAIN LOOP
+// --------------------------------------------------
+
+function gameLoop(timestamp) {
+
+    if (!game.running) return;
+
+    const dt = Math.min(
+        (timestamp - lastTime) / 1000,
+        0.05
+    );
+
+    lastTime = timestamp;
+
+    if (!game.paused) {
+        update(dt);
+    }
+
+    draw();
+
+    updateStats();
+
+    if (game.running) {
+        animationFrame = requestAnimationFrame(gameLoop);
+    }
+
+}
+
+
+// ==================================================
+// EVENT LISTENERS
+// ==================================================
+
+// Tabs.
+document.getElementById("gameTab").addEventListener(
+    "click",
+    () => switchTab("game")
+);
+
+document.getElementById("playerTab").addEventListener(
+    "click",
+    () => switchTab("player1")
+);
+
+document.getElementById("player2Tab").addEventListener(
+    "click",
+    () => switchTab("player2")
+);
+
+document.getElementById("startGameButton").addEventListener(
+    "click",
+    resetGame
+);
+
+// Game buttons.
+document.getElementById("pauseButton").addEventListener(
+    "click",
+    togglePause
+);
+
+document.getElementById("endGameButton").addEventListener(
+    "click",
+    endGame
+);
+
+// Card drawing.
+document.getElementById("drawCardButton1").addEventListener(
+    "click",
+    () => drawCard(1)
+);
+
+document.getElementById("drawCardButton2").addEventListener(
+    "click",
+    () => drawCard(2)
+);
+
+document.getElementById("closeDrawModal").addEventListener(
+    "click",
+    function() {
+        if (!drawResult) return;
+
+        document.getElementById("drawModal").classList.remove("show");
+
+        drawResult = null;
+    }
+);
+
+// Duplicate-token purchases.
+document.getElementById("confirmPurchaseButton").addEventListener(
+    "click",
+    purchaseCard
+);
+
+document.getElementById("cancelPurchaseButton").addEventListener(
+    "click",
+    closePurchaseModal
+);
+
+
+// ==================================================
+// INITIALIZATION
+// ==================================================
+
+updateCurrencyDisplay();
+
+buildCardCollection(1);
+buildCardCollection(2);
+
+// The game remains uninitialized and hidden until Start Game! is clicked.
+game = { running: false, paused: false, time: 0, hp: 50, score: 0, kills: 0,
+    goals: 0, enemies: [], ball: null, launcher: 1, angle: 0,
+    spawnTimer: 15, spawnInterval: 15, enemySpeed: 10, passiveFreeze: 0 };
+
+</script>
+
+</body>
+</html>
